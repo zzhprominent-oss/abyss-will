@@ -179,16 +179,17 @@ body{
 #tutOverlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);z-index:60;display:none;flex-direction:column;justify-content:center;align-items:center}
 #tutOverlay.on{display:flex}
 .tbox{max-width:500px;text-align:center;padding:40px;background:var(--bg2);border:2px solid var(--gold);border-radius:16px}
-#ambiance{position:fixed;bottom:16px;right:20px;z-index:55;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.5);padding:6px 12px;border-radius:20px;font-size:11px;color:var(--dim)}
-#ambiance .dot{width:8px;height:8px;border-radius:50%;background:var(--green-b);animation:dotPulse 2s ease-in-out infinite}
+#ambiance{position:fixed;bottom:16px;right:20px;z-index:55;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.6);padding:6px 14px;border-radius:20px;font-size:11px;color:var(--dim);backdrop-filter:blur(6px)}
+#ambiance .dot{width:8px;height:8px;border-radius:50%;background:var(--green-b);animation:dotPulse 2s ease-in-out infinite;flex-shrink:0}
 @keyframes dotPulse{0%,100%{opacity:.4}50%{opacity:1}}
+#ambiance #chopinTrack{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--gold-b);font-size:10px}
 #ambiance input{width:50px}
 </style>
 </head>
 <body>
 
 <canvas id="pfx"></canvas>
-<div id="ambiance"><div class="dot"></div>氛围音乐<input type="range" min="0" max="100" value="35" onchange="setMVol(this.value)"></div>
+<div id="ambiance"><div class="dot" id="musicDot"></div><span id="chopinTrack">🎹 肖邦</span><input type="range" min="0" max="100" value="35" onchange="setMVol(this.value)" title="音乐音量"></div>
 
 <!-- ====== LOGIN SCREEN ====== -->
 <div id="loginScr" class="scr ctr on">
@@ -259,7 +260,7 @@ body{
 <div id="collScr" class="scr" style="padding:30px;overflow-y:auto"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><span style="font-family:var(--font-title);color:var(--gold);font-size:22px">📦 卡牌收藏</span><button class="btn sm" onclick="backToLobby()">← 返回大厅</button></div><div style="display:flex;gap:12px;justify-content:center;margin-bottom:20px" id="colTabs"></div><div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center" id="colGrid"></div></div>
 
 <!-- ====== SETTINGS ====== -->
-<div id="settScr" class="scr ctr"><div style="text-align:left;width:500px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:30px"><span style="font-family:var(--font-title);color:var(--gold);font-size:22px">⚙️ 设置</span><button class="btn sm" onclick="backToLobby()">← 返回大厅</button></div><div style="padding:14px 0;border-bottom:1px solid #1a1a3a;display:flex;justify-content:space-between;align-items:center"><span>🎵 音乐音量</span><span><input type="range" min="0" max="100" value="35" onchange="setMVol(this.value)"> <span id="sv1">35%</span></span></div><div style="padding:14px 0;border-bottom:1px solid #1a1a3a;display:flex;justify-content:space-between;align-items:center"><span>🔊 音效音量</span><span><input type="range" min="0" max="100" value="60" onchange="setSVol(this.value)"> <span id="sv2">60%</span></span></div><div style="padding:14px 0;border-bottom:1px solid #1a1a3a;display:flex;justify-content:space-between;align-items:center"><span>✨ 粒子密度</span><span><input type="range" min="0" max="100" value="80" onchange="setPDen(this.value)"> <span id="sv3">80%</span></span></div></div></div>
+<div id="settScr" class="scr ctr"><div style="text-align:left;width:500px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:30px"><span style="font-family:var(--font-title);color:var(--gold);font-size:22px">⚙️ 设置</span><button class="btn sm" onclick="backToLobby()">← 返回大厅</button></div><div style="padding:14px 0;border-bottom:1px solid #1a1a3a;display:flex;justify-content:space-between;align-items:center"><span>🎹 肖邦音乐</span><span><input type="range" min="0" max="100" value="35" onchange="setMVol(this.value)"> <span id="sv1">35%</span></span></div><div style="padding:14px 0;border-bottom:1px solid #1a1a3a;display:flex;justify-content:space-between;align-items:center"><span>🔊 音效音量</span><span><input type="range" min="0" max="100" value="60" onchange="setSVol(this.value)"> <span id="sv2">60%</span></span></div><div style="padding:14px 0;border-bottom:1px solid #1a1a3a;display:flex;justify-content:space-between;align-items:center"><span>✨ 粒子密度</span><span><input type="range" min="0" max="100" value="80" onchange="setPDen(this.value)"> <span id="sv3">80%</span></span></div></div></div>
 
 <!-- ====== RULEBOOK ====== -->
 <div id="ruleScr" class="scr" style="padding:30px;overflow-y:auto"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px"><span style="font-family:var(--font-title);color:var(--gold);font-size:22px">📖 规则手册</span><button class="btn sm" onclick="backToLobby()">← 返回大厅</button></div><div class="ssect"><h3>🎯 目标</h3><p>选择英雄，在深渊中前进，用卡牌击败敌人，收集卡牌和遗物，击败三层Boss——「深渊意志」。</p></div><div class="ssect"><h3>⚡ 回合</h3><p>每回合<b>3能量</b>，抽<b>5张牌</b>。攻击牌需点目标。按空格/E结束回合。敌人意图显示在上方。</p></div><div class="ssect"><h3>🛡️ 状态</h3><p><b>格挡</b>：吸收伤害(每回清零) · <b>力量</b>：+N伤害 · <b>虚弱</b>：-N伤害(每回-1) · <b>易伤</b>：受伤×1.5(每回-1)</p></div><div class="ssect"><h3>🗺️ 地图</h3><p>⚔️战斗→卡牌+金币 | 💀精英→遗物 | 🔥休息→回血/锻造 | 🏪商店→购买 | 👑Boss→下一层</p></div><div class="ssect"><h3>💎 进度</h3><p>每局获得魂晶，累计解锁12张隐藏卡牌。胜场计入排行榜。</p></div></div>
@@ -275,36 +276,48 @@ body{
 // AUDIO ENGINE
 // ============================================================
 const AudioS=(()=>{
-  let ctx=null,mG=null,muG=null,sfxG=null,nodes=[],on=false,mv=0.35,sv=0.6;
-  function ini(){if(ctx)return;try{ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(!ctx)return;mG=ctx.createGain();mG.gain.value=0.7;mG.connect(ctx.destination);muG=ctx.createGain();muG.gain.value=mv;muG.connect(mG);sfxG=ctx.createGain();sfxG.gain.value=sv;sfxG.connect(mG)}
+  let ctx=null,sfxG=null,on=false,mv=0.35,sv=0.6,musicAudio=null,musicQueue=[];
+  // 肖邦播放列表 — 18首公共领域录音 (Wikimedia Commons)
+  const CHOPIN=[{n:'Nocturne Op.48 No.1 · C小调',f:'Nocturne_Op._48_no._1_in_C_minor.mp3'},{n:'Nocturne Op.27 No.1 · 升C小调',f:'Nocturne_Op._27_no._1_in_C_sharp_minor.mp3'},{n:'Nocturne Op.55 No.1 · F小调',f:'Nocturne_Op._55_no._1_in_F_minor.mp3'},{n:'Nocturne B.49 · 升C小调',f:"Nocturne_B._49_in_C_sharp_minor_'Lento_con_gran_espressione'_(1).mp3"},{n:'Nocturne Op.32 No.1 · B大调',f:'Nocturne_Op._32_no._1_in_B_major.mp3'},{n:'Nocturne Op.62 No.2 · E大调',f:'Nocturne_Op._62_no._2_in_E_major.mp3'},{n:'Nocturne Op.55 No.2 · 降E大调',f:'Nocturne_Op._55_no._2_in_E_flat_major.mp3'},{n:'Nocturne Op.72 No.1 · E小调',f:'NocturneOp.72No.1InEMinor.mp3'},{n:'Nocturne Op.48 No.2 · 升F小调',f:'Nocturne_Op._48_no._2_in_F_sharp_minor.mp3'},{n:'Nocturne Op.32 No.2 · 降A大调',f:'Nocturne_Op._32_no._2_in_A_flat_major.mp3'},{n:'Nocturne B.108 · C小调',f:'Nocturne_B._108_in_C_minor.mp3'},{n:'Nocturne Op.15 No.1 · F大调',f:'Nocturne_Op._15_no._1_In_F_major.mp3'},{n:'Waltz in E minor · B.56',f:'Chopin_-_Waltz_in_E_minor,_B_56.mp3'},{n:'Waltz Op.70 No.2 · F小调',f:'Chopin_Waltz_Op._70_no._2_in_F_minor_Olga_Gurevich.mp3'},{n:'Grande Valse Brillante Op.18',f:'Grande_Valse_Brilliante_Op.18_In_E_flat_major.mp3'},{n:'Waltz Op.70 No.1 · 降G大调',f:'Chopin_Waltz_Op._70_no._1_in_G_flat_major_Olga_Gurevich.mp3'},{n:'Ballade No.1 Op.23 · G小调',f:'Ballade_no._1_-_Op._23.mp3'},{n:'Ballade No.4 Op.52 · F小调',f:'Ballade_no._4_-_Op._52.mp3'}];
+  const CHOPIN_URL='https://commons.wikimedia.org/wiki/Special:FilePath/';
+  function ini(){if(ctx)return;try{ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(!ctx)return;if(ctx.state==='suspended'){ctx.resume();document.addEventListener('click',()=>{if(ctx&&ctx.state==='suspended')ctx.resume()},{once:true});document.addEventListener('keydown',()=>{if(ctx&&ctx.state==='suspended')ctx.resume()},{once:true})}sfxG=ctx.createGain();sfxG.gain.value=sv;sfxG.connect(ctx.destination)}
   function tone(f,d,t='sine',v=.08,tg=null){if(!ctx)return;const g=tg||sfxG;const o=ctx.createOscillator(),gn=ctx.createGain();o.type=t;o.frequency.value=f;gn.gain.setValueAtTime(v,ctx.currentTime);gn.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);o.connect(gn);gn.connect(g);o.start();o.stop(ctx.currentTime+d)}
-  function ambStart(){if(!ctx||on)return;ini();on=true;
-    const mkO=(f,type='sine')=>{const o=ctx.createOscillator();o.type=type;o.frequency.value=f;o.start();return o}
-    const mkG=(v=0.01)=>{const g=ctx.createGain();g.gain.value=v;return g}
-    const mkLFO=(f,amp,target,type='sine')=>{const o=ctx.createOscillator();o.type=type;o.frequency.value=f;const g=ctx.createGain();g.gain.value=amp;o.connect(g);g.connect(target);o.start();return[o,g]}
-    // Layer 1: deep
-    const d1=mkO(55);const d1g=mkG(0.06);const d1l=mkLFO(0.15,3,d1.frequency);d1.connect(d1g);d1g.connect(muG);nodes.push({o:[d1,d1l[0]],g:[d1g,d1l[1]]})
-    // Layer 2: mid
-    const d2=mkO(110);const d2g=mkG(0.03);const d2l=mkLFO(0.2,2,d2.frequency,'triangle');d2.connect(d2g);d2g.connect(muG);nodes.push({o:[d2,d2l[0]],g:[d2g,d2l[1]]})
-    // Layer 3: shimmer
-    const d3=mkO(220);const d3g=mkG(0.015);const d3l=mkLFO(0.25,4,d3.frequency);d3.connect(d3g);d3g.connect(muG);nodes.push({o:[d3,d3l[0]],g:[d3g,d3l[1]]})
-    // Layer 4: fifth
-    const d4=mkO(165,'triangle');const d4g=mkG(0.01);d4.connect(d4g);d4g.connect(muG);nodes.push({o:[d4],g:[d4g]})
-    // Layer 5: sparkle
-    const d5=mkO(440);const d5g=mkG(0.005);const d5l=mkLFO(0.35,8,d5.frequency);d5.connect(d5g);d5g.connect(muG);nodes.push({o:[d5,d5l[0]],g:[d5g,d5l[1]]})
-  }
-  function ambStop(){on=false;nodes.forEach(n=>{n.o.forEach(o=>{try{o.stop()}catch(e){}});n.g.forEach(g=>{try{g.disconnect()}catch(e){}})});nodes=[]}
-  function setMV(v){mv=v/100;if(muG) muG.gain.value=mv;document.querySelector('#ambiance input').value=v;const s1=document.querySelector('#settScr input');if(s1) s1.value=v;const v1=document.getElementById('sv1');if(v1) v1.textContent=v+'%'}
-  function setSV(v){sv=v/100;if(sfxG) sfxG.gain.value=sv;const s2=document.querySelectorAll('#settScr input')[1];if(s2) s2.value=v;const v2=document.getElementById('sv2');if(v2) v2.textContent=v+'%'}
+  function _shuffle(a){const arr=[...a];for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+  function _next(){if(!on||!CHOPIN.length)return;if(!musicQueue.length)musicQueue=_shuffle([...Array(CHOPIN.length).keys()]);const idx=musicQueue.pop();const t=CHOPIN[idx];if(musicAudio){try{musicAudio.pause()}catch(e){}musicAudio=null}musicAudio=new Audio(CHOPIN_URL+encodeURIComponent(t.f));musicAudio.volume=mv;musicAudio.addEventListener('ended',_next);musicAudio.addEventListener('error',()=>{setTimeout(_next,2000)});const el=document.getElementById('chopinTrack');if(el)el.textContent='🎹 '+t.n;musicAudio.play().catch(()=>{setTimeout(_next,2000)})}
+  function ambStart(){ini();if(on)return;on=true;_next()}
+  function ambStop(){on=false;if(musicAudio){try{musicAudio.pause()}catch(e){}musicAudio=null}musicQueue=[];const el=document.getElementById('chopinTrack');if(el)el.textContent='🎹 肖邦'}
+  function setMV(v){mv=v/100;if(musicAudio)musicAudio.volume=mv;const el=document.querySelector('#ambiance input');if(el)el.value=v;const s1=document.querySelector('#settScr input');if(s1)s1.value=v;const v1=document.getElementById('sv1');if(v1)v1.textContent=v+'%'}
+  function setSV(v){sv=v/100;if(sfxG)sfxG.gain.value=sv;const s2=document.querySelectorAll('#settScr input')[1];if(s2)s2.value=v;const v2=document.getElementById('sv2');if(v2)v2.textContent=v+'%'}
   const sfx={
-    sel:()=>{tone(660,.06,'sine',.05);tone(880,.04,'sine',.03)},play:()=>{tone(500,.1,'triangle',.06);tone(700,.06,'sine',.04)},
-    atk:()=>{tone(120,.15,'triangle',.08);tone(80,.1,'sawtooth',.04)},blk:()=>{tone(350,.08,'sine',.04);tone(500,.06,'sine',.03)},
-    dmg:()=>tone(100,.12,'triangle',.06),buff:()=>{tone(600,.08,'sine',.04);tone(900,.12,'sine',.03)},
-    enemyAtk:()=>{tone(70,.2,'sawtooth',.06);tone(50,.15,'triangle',.05)},death:()=>{tone(300,.15,'triangle',.06);tone(150,.25,'sawtooth',.05)},
-    bossDeath:()=>{tone(200,.25,'triangle',.08);tone(100,.4,'sawtooth',.06);tone(400,.12,'sine',.05)},
-    heal:()=>{tone(400,.1,'sine',.04);tone(600,.08,'sine',.03);tone(800,.12,'sine',.05)},coin:()=>{tone(1200,.05,'sine',.03);tone(1600,.07,'sine',.05)},
-    victory:()=>{[400,500,600,800,1000].forEach((f,i)=>setTimeout(()=>tone(f,.18,'sine',.05),i*100));setTimeout(()=>tone(1200,.3,'sine',.07),500)},
-    gameOver:()=>{[500,400,300,200].forEach((f,i)=>setTimeout(()=>tone(f,.2,'triangle',.05),i*150))},ui:()=>tone(900,.03,'sine',.02)
+    // —— UI 交互 ——
+    click:()=>{tone(1600,.04,'sine',.04);tone(2000,.025,'sine',.02)},              // 按钮点击 · 清脆水晶
+    bubble:()=>{tone(1200,.08,'sine',.03);tone(1800,.05,'sine',.02);tone(2400,.03,'sine',.015)}, // 气泡 · 深渊中升腾
+    pop:()=>{tone(800,.05,'triangle',.04);tone(600,.08,'sine',.03)},              // 弹窗 · 饱满短暂
+    hover:()=>{tone(1400,.04,'sine',.015);tone(1000,.06,'sine',.01)},             // 悬停 · 微光闪烁
+    open:()=>{tone(500,.08,'sine',.03);tone(800,.06,'sine',.02);tone(1200,.04,'sine',.015)}, // 打开面板 · 上升
+    close:()=>{tone(1200,.06,'sine',.02);tone(800,.08,'sine',.03);tone(500,.1,'sine',.04)},  // 关闭面板 · 下降
+    tab:()=>{tone(1100,.03,'triangle',.03);tone(1500,.02,'sine',.02)},            // 切换标签 · 轻叩
+    confirm:()=>{tone(523,.1,'sine',.04);setTimeout(()=>tone(659,.1,'sine',.04),80);setTimeout(()=>tone(784,.15,'sine',.05),160)}, // 确认 · C大调和弦
+    deny:()=>{tone(200,.1,'triangle',.04);tone(180,.12,'sawtooth',.03)},          // 拒绝 · 低沉嗡鸣
+    toggle:()=>{tone(600,.03,'sine',.03);setTimeout(()=>tone(900,.03,'sine',.02),40)}, // 开关 · 滴答
+    stamp:()=>{tone(300,.06,'triangle',.06);tone(100,.08,'sine',.04)},            // 印章 · 厚重盖下
+    levelup:()=>{[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.15,'sine',.05),i*120))}, // 升级 · C大调琶音
+    sparkle:()=>{tone(2000,.04,'sine',.02);tone(2500,.03,'sine',.015);tone(3000,.02,'sine',.01)}, // 星芒 · 魔法闪光
+    // —— 游戏内 (保留增强) ——
+    sel:()=>{tone(660,.06,'sine',.05);tone(880,.04,'sine',.03)},                  // 选牌
+    play:()=>{tone(500,.1,'triangle',.06);tone(700,.06,'sine',.04)},              // 出牌
+    atk:()=>{tone(120,.15,'triangle',.08);tone(80,.1,'sawtooth',.04)},            // 攻击
+    blk:()=>{tone(350,.08,'sine',.04);tone(500,.06,'sine',.03)},                  // 格挡
+    dmg:()=>tone(100,.12,'triangle',.06),                                          // 受伤
+    buff:()=>{tone(600,.08,'sine',.04);tone(900,.12,'sine',.03)},                 // 增益
+    heal:()=>{tone(400,.1,'sine',.04);tone(600,.08,'sine',.03);tone(800,.12,'sine',.05)}, // 治疗
+    coin:()=>{tone(1200,.05,'sine',.03);tone(1600,.07,'sine',.05)},               // 金币
+    enemyAtk:()=>{tone(70,.2,'sawtooth',.06);tone(50,.15,'triangle',.05)},        // 敌人攻击
+    death:()=>{tone(300,.15,'triangle',.06);tone(150,.25,'sawtooth',.05)},        // 死亡
+    bossDeath:()=>{tone(200,.25,'triangle',.08);tone(100,.4,'sawtooth',.06);tone(400,.12,'sine',.05)}, // Boss死亡
+    victory:()=>{[400,500,600,800,1000].forEach((f,i)=>setTimeout(()=>tone(f,.18,'sine',.05),i*100));setTimeout(()=>tone(1200,.3,'sine',.07),500)}, // 胜利
+    gameOver:()=>{[500,400,300,200].forEach((f,i)=>setTimeout(()=>tone(f,.2,'triangle',.05),i*150))}, // 败北
+    ui:()=>{tone(900,.03,'sine',.02);tone(1200,.02,'sine',.015)}                  // 导航(保留兼容)
   };
   return{ini,ambStart,ambStop,setMV,setSV,sfx}
 })();
@@ -338,14 +351,14 @@ async function apiCall(endpoint,data=null){
 // ============================================================
 // LOGIN / REGISTER
 // ============================================================
-function msg(t){document.getElementById('lMsg').textContent=t}
-function toggleReg(){
+function msg(t){if(t)AudioS.sfx.deny();document.getElementById('lMsg').textContent=t}
+function toggleReg(){AudioS.sfx.click();
   const lf=document.getElementById('loginForm'),rf=document.getElementById('regForm');
   lf.style.display=lf.style.display==='none'?'block':'none';
   rf.style.display=rf.style.display==='none'?'block':'none';
   msg('');
 }
-async function doLogin(){
+async function doLogin(){AudioS.sfx.click();
   const u=document.getElementById('lUser').value.trim(),p=document.getElementById('lPass').value;
   if(!u||!p) return msg('请填写用户名和密码');
   const r=await apiCall('/api/login',{username:u,password:p});
@@ -354,9 +367,9 @@ async function doLogin(){
   document.getElementById('lbUser').textContent=r.username;
   document.getElementById('lbUWins').textContent=r.wins||0;
   document.getElementById('lbUGames').textContent=r.totalGames||0;
-  goScr('lobbyScr');updateLB();
+  goScr('lobbyScr');updateLB();AudioS.ambStart();
 }
-async function doReg(){
+async function doReg(){AudioS.sfx.click();
   const u=document.getElementById('rUser').value.trim(),p=document.getElementById('rPass').value,p2=document.getElementById('rPass2').value;
   if(u.length<2) return msg('用户名至少2个字符');
   if(p.length<4) return msg('密码至少4个字符');
@@ -366,9 +379,9 @@ async function doReg(){
   authToken=r.token;currentUser=r.username;
   document.getElementById('lbUser').textContent=r.username;
   document.getElementById('lbUWins').textContent=0;document.getElementById('lbUGames').textContent=0;
-  goScr('lobbyScr');updateLB();
+  goScr('lobbyScr');updateLB();AudioS.ambStart();
 }
-async function doLogout(){authToken='';currentUser='';goScr('loginScr')}
+async function doLogout(){AudioS.sfx.close();authToken='';currentUser='';AudioS.ambStop();goScr('loginScr')}
 
 function goScr(name){
   ['loginScr','lobbyScr','mapScr','battleScr','rewardScr','restScr','overScr','shopScr','collScr','settScr','ruleScr','leadScr'].forEach(s=>{
@@ -511,7 +524,7 @@ function renderMap(){
   document.getElementById('mAct').textContent=`第 ${['','I','II','III'][G.act]} 层`;document.getElementById('mHP').textContent=`${G.currentHP}/${G.maxHP}`;document.getElementById('mGold').textContent=G.gold;document.getElementById('mDeck').textContent=G.deck.length+G.drawPile.length+G.discardPile.length+G.hand.length+G.exhaustPile.length;document.getElementById('mRel').textContent=G.relics.length>0?`🔮${G.relics.length}`:'';
 }
 function visitNode(nid){
-  const node=G.mapNodes.nodes.find(n=>n.id===nid);if(!node||!node.available)return;AudioS.sfx.ui();AudioS.ini();node.done=true;node.available=false;G.curNode=node;if(node.children)for(const cid of node.children){const child=G.mapNodes.nodes.find(n=>n.id===cid);if(child)child.available=true}
+  const node=G.mapNodes.nodes.find(n=>n.id===nid);if(!node||!node.available)return;AudioS.sfx.bubble();AudioS.ini();node.done=true;node.available=false;G.curNode=node;if(node.children)for(const cid of node.children){const child=G.mapNodes.nodes.find(n=>n.id===cid);if(child)child.available=true}
   if(node.type==='rest'){G.floor++;goScr('restScr')}else if(node.type==='shop'){G.floor++;openShop()}else startCombat(node);
 }
 
@@ -601,7 +614,7 @@ function execCard(card,ti,dd,tb){
   }
 }
 function dealDmg(enemy,dmg){if(!enemy||!enemy.alive||dmg<=0)return;let rem=dmg;if(enemy.block>0){const abs=Math.min(enemy.block,rem);enemy.block-=abs;rem-=abs;if(abs>0)addLog(`${enemy.name} 格挡吸收 <span class="blk">${abs}</span>`)}if(rem>0){enemy.hp-=rem;addLog(`💥 ${enemy.name} 受到 <span class="dmg">${rem}</span> 伤害！`)}pSpawn(innerWidth*.5,innerHeight*.3,8,'#e74c3c',4);pFloat(innerWidth*.5+Math.random()*40-20,innerHeight*.3,`${dmg}`,'#ff6b6b');if(dmg>=15)shake();if(enemy.hp<=0){enemy.hp=0;enemy.alive=false;AudioS.sfx.death();G.gold+=enemy.gold||10;G.totalGold+=enemy.gold||10;addLog(`💀 ${enemy.name} 被击败！💰 <span class="gold">+${enemy.gold||10}</span>`);if(enemy.boss){AudioS.sfx.bossDeath();G.bossKilled++;addLog(`👑 Boss被击败！！`)}if(enemy.elite||enemy.boss){const bonus=enemy.elite?15:30;G.gold+=bonus;G.totalGold+=bonus;addLog(`💰 额外 <span class="gold">+${bonus}</span> 金币`)}}else AudioS.sfx.dmg()}
-function endTurn(){if(G.turnPhase!=='player'||G.combatOver)return;G.turnPhase='enemy';G.selectedCard=null;while(G.hand.length>0)G.discardPile.push(G.hand.pop());renderBattle();document.getElementById('btnEnd').style.display='none';addLog('⏳ 敌方回合...');setTimeout(execEnemy,500)}
+function endTurn(){AudioS.sfx.click();if(G.turnPhase!=='player'||G.combatOver)return;G.turnPhase='enemy';G.selectedCard=null;while(G.hand.length>0)G.discardPile.push(G.hand.pop());renderBattle();document.getElementById('btnEnd').style.display='none';addLog('⏳ 敌方回合...');setTimeout(execEnemy,500)}
 function execEnemy(){
   if(G.combatOver)return;for(const enemy of G.enemies){if(!enemy.alive)continue;const pat=getPattern(enemy);if(pat.str){enemy.buffs.strength=(enemy.buffs.strength||0)+pat.str;addLog(`💪 ${enemy.name} 力量 +${pat.str}`)}if(pat.b){enemy.block+=pat.b;addLog(`🛡️ ${enemy.name} 格挡 +${pat.b}`)}if(pat.heal){enemy.hp=Math.min(enemy.maxHP,enemy.hp+pat.heal);addLog(`💚 ${enemy.name} 恢复 ${pat.heal} HP`)}if(pat.vuln){G.buffs.vulnerable=(G.buffs.vulnerable||0)+pat.vuln;addLog(`🎯 你获得 <span class="warn">${pat.vuln}</span> 易伤`)}if(pat.weak){G.buffs.weak=(G.buffs.weak||0)+pat.weak;addLog(`🌀 你获得 <span class="warn">${pat.weak}</span> 虚弱`)}
     const eStr=enemy.buffs.strength||0;const pWeak=G.buffs.weak||0;const pVuln=G.buffs.vulnerable||0;const atts=[];if(pat.a)atts.push(pat.a);if(pat.a2)atts.push(pat.a2);
@@ -627,20 +640,20 @@ function openShop(){
 function renderShop(){
   document.getElementById('sGold').textContent=G.gold;const items=G._si||[];const bought=G._sb||[];
   document.getElementById('sItems').innerHTML=items.map((it,i)=>{const sold=bought.includes(i);return`<div style="width:150px;padding:18px 12px;background:var(--bg2);border:2px solid ${sold?'#333':'#252550'};border-radius:10px;text-align:center;cursor:${sold?'not-allowed':'pointer'};opacity:${sold?.35:1};transition:all .3s" onmouseover="if(!${sold}){this.style.borderColor='var(--gold)';this.style.transform='translateY(-4px)'}" onmouseout="if(!${sold}){this.style.borderColor='#252550';this.style.transform=''}" onclick="buyItem(${i})"><div style="font-size:40px;margin-bottom:8px">${it.icon}</div><div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:4px">${it.name}</div><div style="font-size:11px;color:var(--dim);line-height:1.4">${it.desc.replace(/<[^>]*>/g,'')}</div><div style="font-size:13px;color:var(--gold-b);margin-top:6px;font-weight:700">${sold?'已售':'💰 '+it.price}</div></div>`}).join('')}
-function buyItem(idx){const it=(G._si||[])[idx];if(!it||(G._sb||[]).includes(idx))return;if(G.gold<it.price)return;G.gold-=it.price;G._sb=(G._sb||[]);G._sb.push(idx);AudioS.sfx.coin();if(it.type==='card')G.deck.push(fCard(it.data.id));else if(it.type==='relic')G.relics.push({...it.data});else if(it.type==='potion'&&G.potions.length<G.maxPotions)G.potions.push({...it.data});renderShop()}
-function leaveShop(){const node=G.curNode;G._si=null;G._sb=null;if(node&&node.children)for(const cid of node.children){const child=G.mapNodes.nodes.find(n=>n.id===cid);if(child)child.available=true}goScr('mapScr');renderMap()}
+function buyItem(idx){AudioS.sfx.click();const it=(G._si||[])[idx];if(!it||(G._sb||[]).includes(idx))return;if(G.gold<it.price)return;G.gold-=it.price;G._sb=(G._sb||[]);G._sb.push(idx);AudioS.sfx.coin();if(it.type==='card')G.deck.push(fCard(it.data.id));else if(it.type==='relic')G.relics.push({...it.data});else if(it.type==='potion'&&G.potions.length<G.maxPotions)G.potions.push({...it.data});renderShop()}
+function leaveShop(){AudioS.sfx.click();const node=G.curNode;G._si=null;G._sb=null;if(node&&node.children)for(const cid of node.children){const child=G.mapNodes.nodes.find(n=>n.id===cid);if(child)child.available=true}goScr('mapScr');renderMap()}
 
 // Potions
-function usePot(idx){if(G.turnPhase!=='player'||G.combatOver)return;if(idx>=G.potions.length)return;const pot=G.potions[idx];if(!pot)return;AudioS.sfx.buff();AudioS.ini();G.selectedCard=null;addLog(`🧪 使用 <span class="gold">${pot.name}</span>`);switch(pot.effect){case'heal':G.currentHP=Math.min(G.maxHP,G.currentHP+pot.val);addLog(`❤️ 恢复 <span class="buff">${pot.val}</span> HP`);AudioS.sfx.heal();break;case'energy':G.energy+=pot.val;addLog(`⚡ 能量 <span class="gold">+${pot.val}</span>`);break;case'str':G.buffs.strength=(G.buffs.strength||0)+pot.val;addLog(`💪 力量 <span class="buff">+${pot.val}</span>`);break;case'block':G.block+=pot.val;addLog(`🛡️ 格挡 <span class="blk">+${pot.val}</span>`);break;case'weakAll':for(const e of G.enemies){if(!e.alive)continue;e.buffs.weak=(e.buffs.weak||0)+pot.val;addLog(`🌀 ${e.name} 虚弱 +${pot.val}`)}break;case'dmgTarget':addLog('🎯 请点击目标敌人使用药水');G._ppi=idx;renderBattle();return}G.potions.splice(idx,1);G._ppi=null;renderBattle();checkEnd()}
+function usePot(idx){AudioS.sfx.click();if(G.turnPhase!=='player'||G.combatOver)return;if(idx>=G.potions.length)return;const pot=G.potions[idx];if(!pot)return;AudioS.sfx.buff();AudioS.ini();G.selectedCard=null;addLog(`🧪 使用 <span class="gold">${pot.name}</span>`);switch(pot.effect){case'heal':G.currentHP=Math.min(G.maxHP,G.currentHP+pot.val);addLog(`❤️ 恢复 <span class="buff">${pot.val}</span> HP`);AudioS.sfx.heal();break;case'energy':G.energy+=pot.val;addLog(`⚡ 能量 <span class="gold">+${pot.val}</span>`);break;case'str':G.buffs.strength=(G.buffs.strength||0)+pot.val;addLog(`💪 力量 <span class="buff">+${pot.val}</span>`);break;case'block':G.block+=pot.val;addLog(`🛡️ 格挡 <span class="blk">+${pot.val}</span>`);break;case'weakAll':for(const e of G.enemies){if(!e.alive)continue;e.buffs.weak=(e.buffs.weak||0)+pot.val;addLog(`🌀 ${e.name} 虚弱 +${pot.val}`)}break;case'dmgTarget':addLog('🎯 请点击目标敌人使用药水');G._ppi=idx;renderBattle();return}G.potions.splice(idx,1);G._ppi=null;renderBattle();checkEnd()}
 
 // Reward & Rest
 function showReward(node){
   const hc=Object.values(CARDS).filter(c=>c.hero===G.hero).filter(c=>!G.deck.find(d=>d.id===c.id)&&!G.discardPile.find(d=>d.id===c.id)&&!G.drawPile.find(d=>d.id===c.id));const ul=mUnlocks().map(id=>CARDS[id]).filter(Boolean).filter(c=>!c.hero).filter(c=>!G.deck.find(d=>d.id===c.id));let pool=shuffle([...hc,...ul]);if(pool.length<3){const fb=Object.values(CARDS).filter(c=>c.rarity==='comm').filter(c=>!G.deck.find(d=>d.id===c.id));pool=[...pool,...shuffle(fb)]}if(node&&node.type==='elite'){const rares=pool.filter(c=>c.rarity==='rare');if(rares.length>0)pool=[rares[0],...pool.filter(c=>c!==rares[0])]}const picks=pool.slice(0,3);G._rc=picks;G._rn=node;document.getElementById('rTitle').textContent=(node&&node.type==='boss')?'Boss 奖励！':(node&&node.type==='elite')?'精英奖励 · 额外遗物!':'战斗胜利!';document.getElementById('rCards').innerHTML=picks.map((c,i)=>`<div style="cursor:pointer;transition:all .3s" onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform=''" onclick="pickR(${i})"><div class="hsc"><div class="gem">${c.cost}</div><div class="cart">${c.art}</div><div class="rgem ${c.rarity}"></div><div class="cname">${c.name}</div><div class="cdesc">${c.desc}</div><div class="ctype ${c.type}">${{atk:'攻击',skl:'技能',pow:'能力'}[c.type]}</div></div></div>`).join('');if(node&&node.type==='boss'){const ar=Object.values(RELICS).filter(r=>!G.relics.find(gr=>gr.id===r.id));if(ar.length>0){const relic=rpick(ar);G.relics.push({...relic});addLog(`👑 Boss奖励遗物：<span class="gold">${relic.icon} ${relic.name}</span>`)}}goScr('rewardScr')}
-function pickR(idx){const c=G._rc[idx];if(c){G.deck.push(fCard(c.id));AudioS.sfx.ui()}fwR()}
-function skipR(){fwR()}
+function pickR(idx){AudioS.sfx.click();const c=G._rc[idx];if(c){G.deck.push(fCard(c.id));AudioS.sfx.ui()}fwR()}
+function skipR(){AudioS.sfx.click();fwR()}
 function fwR(){const node=G._rn;G._rc=null;G._rn=null;if(node&&node.children)for(const cid of node.children){const child=G.mapNodes.nodes.find(n=>n.id===cid);if(child)child.available=true}goScr('mapScr');renderMap()}
-function restHeal(){const amt=Math.floor(G.maxHP*.3);G.currentHP=Math.min(G.maxHP,G.currentHP+amt);AudioS.sfx.heal();fwRest()}
-function restSmith(){const up=G.deck.filter(c=>!c.upgraded);if(up.length>0){const card=rpick(up);card.upgraded=true;card.val=Math.floor(card.val*1.4);card.desc=card.desc.replace(/<b>\d+<\/b>/g,()=>`<b>${card.val}</b>`);card.name='✦'+card.name;AudioS.sfx.buff()}fwRest()}
+function restHeal(){AudioS.sfx.confirm();const amt=Math.floor(G.maxHP*.3);G.currentHP=Math.min(G.maxHP,G.currentHP+amt);AudioS.sfx.heal();fwRest()}
+function restSmith(){AudioS.sfx.confirm();const up=G.deck.filter(c=>!c.upgraded);if(up.length>0){const card=rpick(up);card.upgraded=true;card.val=Math.floor(card.val*1.4);card.desc=card.desc.replace(/<b>\d+<\/b>/g,()=>`<b>${card.val}</b>`);card.name='✦'+card.name;AudioS.sfx.buff()}fwRest()}
 function fwRest(){const node=G.curNode;if(node&&node.children)for(const cid of node.children){const child=G.mapNodes.nodes.find(n=>n.id===cid);if(child)child.available=true}goScr('mapScr');renderMap()}
 
 // Game Over / Victory
@@ -648,13 +661,13 @@ function showGO(){const souls=G.totalFloors*5+G.bossKilled*25+G.elitesKilled*10+
 function showWin(){const souls=G.totalFloors*12+G.bossKilled*40+G.elitesKilled*20+Math.floor(G.totalGold*.2)+150;mAddSouls(souls);mCheckUnl();document.getElementById('oTitle').textContent='征服深渊!';document.getElementById('oTitle').style.color='var(--gold-b)';document.getElementById('oSub').textContent=G.hData.name+' 战胜了深渊意志！';document.getElementById('oFloor').textContent=G.totalFloors;document.getElementById('oSouls').textContent=souls;document.getElementById('oDeck').textContent=G.deck.length;document.getElementById('oRelics').textContent=G.relics.length;AudioS.sfx.victory();apiCall('/api/stats',{win:true,souls});document.getElementById('lbUWins').textContent=parseInt(document.getElementById('lbUWins').textContent||'0')+1;goScr('overScr');updateLB();for(let i=0;i<12;i++)setTimeout(()=>pSpawn(innerWidth*Math.random(),innerHeight*Math.random(),25,'#f0d78c',8,70),i*150)}
 
 // Lobby
-function pickH(hid){selHero=hid;document.getElementById('lhw').classList.toggle('sel',hid==='warrior');document.getElementById('lhm').classList.toggle('sel',hid==='mage')}
-function startRun(){G=newState(selHero);const coin=G.relics.find(r=>r.id==='oldCoin');if(coin){G.gold+=coin.val;G.totalGold+=coin.val}const stone=G.relics.find(r=>r.id==='philoStone');if(stone)G.maxEnergy+=stone.val;G.energy=G.maxEnergy;G.mapNodes=genMap(1);pResize();pStart();AudioS.ambStart();const w=parseInt(document.getElementById('lbUWins').textContent||'0');if(w===0&&mSouls()<30){setTimeout(startTut,600)}goScr('mapScr');renderMap()}
-function backToLobby(){updateLB();goScr('lobbyScr')}
+function pickH(hid){AudioS.sfx.click();selHero=hid;document.getElementById('lhw').classList.toggle('sel',hid==='warrior');document.getElementById('lhm').classList.toggle('sel',hid==='mage')}
+function startRun(){AudioS.sfx.confirm();G=newState(selHero);const coin=G.relics.find(r=>r.id==='oldCoin');if(coin){G.gold+=coin.val;G.totalGold+=coin.val}const stone=G.relics.find(r=>r.id==='philoStone');if(stone)G.maxEnergy+=stone.val;G.energy=G.maxEnergy;G.mapNodes=genMap(1);pResize();pStart();AudioS.ambStart();const w=parseInt(document.getElementById('lbUWins').textContent||'0');if(w===0&&mSouls()<30){setTimeout(startTut,600)}goScr('mapScr');renderMap()}
+function backToLobby(){AudioS.sfx.close();updateLB();goScr('lobbyScr')}
 
 // Collection
 let colF='all';
-function openColl(){
+function openColl(){AudioS.sfx.click();
   goScr('collScr');
   document.getElementById('colTabs').innerHTML=`
     <div class="btn sm" style="${colF==='all'?'border-color:var(--gold-b);color:var(--gold-b)':''}" onclick="setColF('all')">全部</div>
@@ -663,7 +676,7 @@ function openColl(){
     <div class="btn sm" style="${colF==='neutral'?'border-color:var(--gold-b);color:var(--gold-b)':''}" onclick="setColF('neutral')">🔓 中立</div>`;
   renderColl();
 }
-function setColF(f){colF=f;openColl()}
+function setColF(f){AudioS.sfx.tab();colF=f;openColl()}
 function renderColl(){
   let pool=Object.values(CARDS);if(colF==='warrior')pool=pool.filter(c=>c.hero==='warrior');else if(colF==='mage')pool=pool.filter(c=>c.hero==='mage');else if(colF==='neutral')pool=pool.filter(c=>!c.hero);
   const ul=mUnlocks();document.getElementById('colGrid').innerHTML=pool.map(c=>{
@@ -673,21 +686,21 @@ function renderColl(){
 }
 
 // Settings
-function openSett(){goScr('settScr')}
+function openSett(){AudioS.sfx.click();goScr('settScr')}
 function setMVol(v){AudioS.setMV(v)}
 function setSVol(v){AudioS.setSV(v)}
 function setPDen(v){pDen=v/100;document.querySelectorAll('#settScr input')[2].value=v;const el=document.getElementById('sv3');if(el)el.textContent=v+'%'}
 
 // Rulebook
-function openRule(){goScr('ruleScr')}
+function openRule(){AudioS.sfx.click();goScr('ruleScr')}
 
 // Leaderboard
-async function openLead(){goScr('leadScr');const r=await apiCall('/api/leaderboard');const list=document.getElementById('leadList');if(r.leaderboard){list.innerHTML=r.leaderboard.map((e,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid #1a1a3a;font-size:14px"><span>${i+1}. <b style="color:${i===0?'var(--gold-b)':i<3?'#fff':'var(--dim)'}">${e.username}</b></span><span style="color:var(--gold-b)">🏆 ${e.wins}</span><span style="color:var(--dim);font-size:12px">${e.games}局</span></div>`).join('')||'暂无数据'}else list.innerHTML='<div style="color:var(--dim);text-align:center;padding:20px">无法连接到服务器</div>'}
+async function openLead(){AudioS.sfx.click();goScr('leadScr');const r=await apiCall('/api/leaderboard');const list=document.getElementById('leadList');if(r.leaderboard){list.innerHTML=r.leaderboard.map((e,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid #1a1a3a;font-size:14px"><span>${i+1}. <b style="color:${i===0?'var(--gold-b)':i<3?'#fff':'var(--dim)'}">${e.username}</b></span><span style="color:var(--gold-b)">🏆 ${e.wins}</span><span style="color:var(--dim);font-size:12px">${e.games}局</span></div>`).join('')||'暂无数据'}else list.innerHTML='<div style="color:var(--dim);text-align:center;padding:20px">无法连接到服务器</div>'}
 
 // Tutorial
 const TUT=[{icon:'🎮',t:'欢迎来到深渊',p:'这是一款 Roguelike 卡牌战斗游戏。<br>扮演英雄，在深渊中探索，用卡牌击败敌人。'},{icon:'⚔️',t:'选择英雄',p:'深渊骑士擅长近战和格挡。<br>虚空法师掌控法术和能量。'},{icon:'🗺️',t:'探索地图',p:'每层7个节点——⚔️战斗 🏪商店 🔥休息 👑Boss。<br>点击发光节点选择路线。'},{icon:'🃏',t:'卡牌战斗',p:'每回合3能量，抽5张牌。<br>点击卡牌出牌。攻击牌需点击敌人。<br>按空格/E结束回合。'},{icon:'🛡️',t:'状态效果',p:'格挡吸收伤害(每回清零) · 力量+N伤害<br>虚弱-N伤害 · 易伤使受伤×1.5'},{icon:'💎',t:'元进度',p:'每局获取魂晶，解锁隐藏卡牌。<br>胜场计入排行榜。'},{icon:'🎵',t:'准备好了吗？',p:'背景音乐是程序化合成的氛围音乐。<br>音量可在右下角调节。<br><br><b>祝你好运，深渊探索者！</b>'}];let tStep=0;
-function startTut(){tStep=0;showTut();AudioS.sfx.ui();AudioS.ini()}
-function showTut(){const s=TUT[tStep];document.getElementById('tutBox').innerHTML=`<div style="font-size:64px;margin-bottom:16px">${s.icon}</div><h2 style="font-family:var(--font-title);color:var(--gold-b);margin-bottom:12px">${s.t}</h2><p style="color:var(--dim);line-height:1.8;margin-bottom:20px;font-size:14px">${s.p}</p><div style="display:flex;gap:12px;justify-content:center">${tStep>0?`<button class="btn sm" onclick="tStep--;showTut()">← 上一步</button>`:''}<button class="btn sm" onclick="${tStep<TUT.length-1?'tStep++;showTut()':'closeTut()'}">${tStep<TUT.length-1?'下一步 →':'完 成'}</button></div><div style="display:flex;gap:6px;justify-content:center;margin-top:16px">${TUT.map((_,i)=>`<div style="width:8px;height:8px;border-radius:50%;background:${i<=tStep?'var(--gold)':'#333'};transition:all .3s"></div>`).join('')}</div>`;document.getElementById('tutOverlay').classList.add('on')}
+function startTut(){tStep=0;showTut();AudioS.sfx.open();AudioS.ini()}
+function showTut(){const s=TUT[tStep];document.getElementById('tutBox').innerHTML=`<div style="font-size:64px;margin-bottom:16px">${s.icon}</div><h2 style="font-family:var(--font-title);color:var(--gold-b);margin-bottom:12px">${s.t}</h2><p style="color:var(--dim);line-height:1.8;margin-bottom:20px;font-size:14px">${s.p}</p><div style="display:flex;gap:12px;justify-content:center">${tStep>0?`<button class="btn sm" onclick="tStep--;showTut();AudioS.sfx.bubble()">← 上一步</button>`:''}<button class="btn sm" onclick="${tStep<TUT.length-1?`tStep++;showTut();AudioS.sfx.bubble()`:'closeTut()'}">${tStep<TUT.length-1?'下一步 →':'完 成'}</button></div><div style="display:flex;gap:6px;justify-content:center;margin-top:16px">${TUT.map((_,i)=>`<div style="width:8px;height:8px;border-radius:50%;background:${i<=tStep?'var(--gold)':'#333'};transition:all .3s"></div>`).join('')}</div>`;document.getElementById('tutOverlay').classList.add('on')}
 function closeTut(){document.getElementById('tutOverlay').classList.remove('on');tStep=0}
 
 // Events
@@ -697,7 +710,7 @@ document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 
 // Init
 pResize();pStart();window.addEventListener('resize',pResize);
-mCheckUnl();AudioS.ambStart();
+mCheckUnl();
 console.log('🕳️ 深渊意志 · Desktop Edition — 已就绪');
 console.log('📡 服务端: http://127.0.0.1:19998');
 </script>
